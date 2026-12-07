@@ -50,9 +50,7 @@ class _PGAppState extends State<PGApp> {
   @override
   Widget build(BuildContext context) {
     return MultiBlocProvider(
-      providers: [
-        BlocProvider(create: (_) => CompareCubit()),
-      ],
+      providers: [BlocProvider(create: (_) => CompareCubit())],
       child: BlocBuilder<ThemeCubit, ThemeMode>(
         builder: (context, themeMode) {
           return MaterialApp.router(
