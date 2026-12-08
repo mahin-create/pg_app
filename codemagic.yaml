@@ -1,0 +1,27 @@
+
+workflows:
+  ios-unsigned:
+    name: Flutter Unsigned IPA
+    max_build_duration: 60
+    instance_type: mac_mini_m2
+
+    environment:
+      flutter: stable
+
+    scripts:
+      - name: Install dependencies
+        script: flutter pub get
+
+      - name: Build unsigned iOS app
+        script: flutter build ios --release --no-codesign
+
+      - name: Package unsigned IPA
+        script: |
+          mkdir -p Payload
+          cp -R build/ios/iphoneos/Runner.app Payload/
+          mkdir -p artifacts
+          zip -r artifacts/Runner-unsigned.ipa Payload
+
+    artifacts:
+      - artifacts/*.ipa
+      - build/ios/iphoneos/*.app
