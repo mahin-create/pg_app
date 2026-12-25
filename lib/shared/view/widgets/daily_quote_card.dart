@@ -54,19 +54,6 @@ class DailyQuoteCard extends StatelessWidget {
                   ),
                 ),
               ),
-              if (onNotifyTap != null)
-                InkWell(
-                  onTap: onNotifyTap,
-                  borderRadius: BorderRadius.circular(12),
-                  child: const Padding(
-                    padding: EdgeInsets.all(4),
-                    child: Icon(
-                      Icons.notifications_active_outlined,
-                      color: Colors.white70,
-                      size: 18,
-                    ),
-                  ),
-                ),
             ],
           ),
           const SizedBox(height: 8),

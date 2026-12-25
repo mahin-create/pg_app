@@ -6,7 +6,6 @@ import 'package:pg_app/core/constants/app_constants.dart';
 import 'package:pg_app/core/services/location/location_service.dart';
 import 'package:pg_app/core/services/notifications/notification_service.dart';
 import '../../../../core/services/widget/home_widget_service.dart';
-import 'package:pg_app/shared/viewmodel/theme_cubit.dart';
 import 'package:pg_app/shared/model/pg_model.dart';
 import 'package:pg_app/shared/view/widgets/daily_quote_card.dart';
 import 'package:pg_app/shared/view/widgets/map_location_picker.dart';
@@ -195,8 +194,6 @@ class _UserHomeViewState extends State<_UserHomeView>
 
   @override
   Widget build(BuildContext context) {
-    final themeCubit = context.watch<ThemeCubit>();
-
     return BlocConsumer<UserHomeBloc, UserHomeState>(
       listenWhen: (previous, current) =>
           previous.detectingLocation &&
@@ -252,18 +249,9 @@ class _UserHomeViewState extends State<_UserHomeView>
                   state.showMap ? Icons.list_rounded : Icons.map_outlined,
                 ),
                 tooltip: state.showMap ? 'List View' : 'Map View',
-                onPressed: () => context
-                    .read<UserHomeBloc>()
-                    .add(UserHomeToggleMapRequested()),
-              ),
-              IconButton(
-                icon: Icon(
-                  themeCubit.isDark
-                      ? Icons.light_mode
-                      : Icons.dark_mode_outlined,
+                onPressed: () => context.read<UserHomeBloc>().add(
+                  UserHomeToggleMapRequested(),
                 ),
-                tooltip: 'Toggle Theme',
-                onPressed: () => context.read<ThemeCubit>().toggleTheme(),
               ),
               ValueListenableBuilder<List<AppNotificationItem>>(
                 valueListenable: NotificationService.instance.inbox,
@@ -549,18 +537,15 @@ class _UserHomeViewState extends State<_UserHomeView>
                                     isFavourite: isFav,
                                     onFavouriteToggle: widget.uid.isEmpty
                                         ? null
-                                        : () => context
-                                              .read<UserHomeBloc>()
-                                              .add(
-                                                UserHomeToggleFavouriteRequested(
-                                                  uid: widget.uid,
-                                                  pgId: pg.id,
-                                                ),
-                                              ),
+                                        : () => context.read<UserHomeBloc>().add(
+                                            UserHomeToggleFavouriteRequested(
+                                              uid: widget.uid,
+                                              pgId: pg.id,
+                                            ),
+                                          ),
                                     isSelectedForCompare: inCompare,
-                                    onCompareToggle: () => context
-                                        .read<CompareCubit>()
-                                        .toggle(pg),
+                                    onCompareToggle: () =>
+                                        context.read<CompareCubit>().toggle(pg),
                                     onTap: () => context.push(
                                       '/user/pg-details/${pg.id}',
                                       extra: pg,

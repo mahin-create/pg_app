@@ -4,7 +4,6 @@ import 'package:go_router/go_router.dart';
 
 import '../../../../core/services/notifications/notification_service.dart';
 import '../../../../core/services/widget/home_widget_service.dart';
-import 'package:pg_app/shared/viewmodel/theme_cubit.dart';
 import 'package:pg_app/shared/model/pg_model.dart';
 import 'package:pg_app/shared/view/widgets/daily_quote_card.dart';
 import 'package:pg_app/shared/view/widgets/loading_overlay.dart';
@@ -34,27 +33,13 @@ class _OwnerDashboardPageState extends State<OwnerDashboardPage> {
   Widget build(BuildContext context) {
     final authState = context.watch<AuthBloc>().state;
     final uid = authState is Authenticated ? authState.uid : '';
-    final themeCubit = context.watch<ThemeCubit>();
 
     return BlocProvider(
       create: (ctx) =>
           OwnerDashboardBloc(ctx.read<PGRepository>())
             ..add(OwnerDashboardStarted(uid)),
       child: Scaffold(
-        appBar: AppBar(
-          title: const Text('Owner Dashboard'),
-          actions: [
-            IconButton(
-              icon: Icon(
-                themeCubit.isDark
-                    ? Icons.light_mode
-                    : Icons.dark_mode_outlined,
-              ),
-              tooltip: 'Toggle Theme',
-              onPressed: () => context.read<ThemeCubit>().toggleTheme(),
-            ),
-          ],
-        ),
+        appBar: AppBar(title: const Text('Owner Dashboard')),
         floatingActionButton: FloatingActionButton.extended(
           onPressed: () => context.push('/owner/add-pg'),
           icon: const Icon(Icons.add),
@@ -261,10 +246,8 @@ class _OwnerPGCard extends StatelessWidget {
                   children: [
                     Expanded(
                       child: ElevatedButton.icon(
-                        onPressed: () => context.push(
-                          '/owner/edit-pg/${pg.id}',
-                          extra: pg,
-                        ),
+                        onPressed: () =>
+                            context.push('/owner/edit-pg/${pg.id}', extra: pg),
                         icon: const Icon(Icons.edit_outlined),
                         label: const Text('Edit PG'),
                       ),
