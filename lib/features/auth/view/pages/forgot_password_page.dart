@@ -65,10 +65,10 @@ class _ForgotPasswordPageState extends State<ForgotPasswordPage> {
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    const Icon(
+                    Icon(
                       Icons.lock_reset,
                       size: 80,
-                      color: Color(0xFF176B50),
+                      color: Theme.of(context).colorScheme.secondary,
                     ),
                     const SizedBox(height: 20),
                     const Text(

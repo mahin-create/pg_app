@@ -9,7 +9,7 @@ class DailyQuoteCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final quote = QuoteService.getDailyQuote();
-    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final colors = Theme.of(context).colorScheme;
 
     return Container(
       width: double.infinity,
@@ -17,16 +17,14 @@ class DailyQuoteCard extends StatelessWidget {
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
         gradient: LinearGradient(
-          colors: isDark
-              ? const [Color(0xFF1A3A2E), Color(0xFF10261E)]
-              : const [Color(0xFF176B50), Color(0xFF238E6B)],
+          colors: [colors.primary, colors.tertiary],
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
         ),
         borderRadius: BorderRadius.circular(16),
         boxShadow: [
           BoxShadow(
-            color: const Color(0xFF176B50).withValues(alpha: 0.22),
+            color: colors.primary.withValues(alpha: 0.22),
             blurRadius: 10,
             offset: const Offset(0, 4),
           ),

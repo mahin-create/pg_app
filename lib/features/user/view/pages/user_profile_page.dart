@@ -141,6 +141,34 @@ class _UserProfileViewState extends State<_UserProfileView> {
     );
   }
 
+  Future<void> _confirmLogout() async {
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        icon: const Icon(Icons.logout_rounded),
+        title: const Text('Log out?'),
+        content: const Text('Are you sure you want to log out?'),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(dialogContext).pop(false),
+            child: const Text('Cancel'),
+          ),
+          FilledButton(
+            style: FilledButton.styleFrom(
+              backgroundColor: Theme.of(dialogContext).colorScheme.error,
+            ),
+            onPressed: () => Navigator.of(dialogContext).pop(true),
+            child: const Text('Log out'),
+          ),
+        ],
+      ),
+    );
+
+    if (confirmed == true && mounted) {
+      context.read<AuthBloc>().add(AuthLogoutEvent());
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final themeCubit = context.watch<ThemeCubit>();
@@ -244,9 +272,7 @@ class _UserProfileViewState extends State<_UserProfileView> {
                   ),
                   const SizedBox(height: 14),
                   OutlinedButton.icon(
-                    onPressed: () {
-                      context.read<AuthBloc>().add(AuthLogoutEvent());
-                    },
+                    onPressed: _confirmLogout,
                     icon: const Icon(Icons.logout),
                     label: const Text('Logout'),
                     style: OutlinedButton.styleFrom(

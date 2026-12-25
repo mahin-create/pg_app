@@ -23,6 +23,7 @@ class RoleSelector extends StatelessWidget {
             title: 'User',
             subtitle: 'Looking for a PG',
             selected: selectedRole == AppConstants.roleUser,
+            accent: theme.colorScheme.tertiary,
             theme: theme,
             onTap: () => onChanged(AppConstants.roleUser),
           ),
@@ -34,6 +35,7 @@ class RoleSelector extends StatelessWidget {
             title: 'PG Owner',
             subtitle: 'List & manage PG',
             selected: selectedRole == AppConstants.roleOwner,
+            accent: theme.colorScheme.secondary,
             theme: theme,
             onTap: () => onChanged(AppConstants.roleOwner),
           ),
@@ -48,6 +50,7 @@ class _RoleCard extends StatelessWidget {
   final String title;
   final String subtitle;
   final bool selected;
+  final Color accent;
   final ThemeData theme;
   final VoidCallback onTap;
 
@@ -56,13 +59,13 @@ class _RoleCard extends StatelessWidget {
     required this.title,
     required this.subtitle,
     required this.selected,
+    required this.accent,
     required this.theme,
     required this.onTap,
   });
 
   @override
   Widget build(BuildContext context) {
-    final primary = theme.colorScheme.primary;
     return InkWell(
       onTap: onTap,
       borderRadius: BorderRadius.circular(14),
@@ -70,24 +73,26 @@ class _RoleCard extends StatelessWidget {
         duration: const Duration(milliseconds: 180),
         padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 12),
         decoration: BoxDecoration(
-          color: selected
-              ? primary.withValues(alpha: 0.12)
-              : theme.cardColor,
+          color: selected ? accent.withValues(alpha: 0.14) : theme.cardColor,
           borderRadius: BorderRadius.circular(14),
           border: Border.all(
-            color: selected ? primary : Colors.grey.shade400,
+            color: selected ? accent : theme.colorScheme.outlineVariant,
             width: selected ? 2 : 1,
           ),
         ),
         child: Column(
           children: [
-            Icon(icon, color: selected ? primary : Colors.grey, size: 28),
+            Icon(
+              icon,
+              color: selected ? accent : theme.colorScheme.onSurfaceVariant,
+              size: 28,
+            ),
             const SizedBox(height: 6),
             Text(
               title,
               style: TextStyle(
                 fontWeight: FontWeight.bold,
-                color: selected ? primary : null,
+                color: selected ? accent : null,
               ),
             ),
             const SizedBox(height: 2),
